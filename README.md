@@ -1,7 +1,7 @@
 # Arch setup scripts
 
-[![License: MIT](https://img.shields.io/github/license/garretpatten/arch-setup-scripts?style=flat-square)](./LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/garretpatten/arch-setup-scripts/test-runner.yaml?branch=master&label=Arch%20CI&logo=github&style=flat-square)](https://github.com/garretpatten/arch-setup-scripts/actions/workflows/test-runner.yaml)
+[![License: MIT](https://img.shields.io/github/license/excubatio/arch-setup-scripts?style=flat-square)](./LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/excubatio/arch-setup-scripts/test-runner.yaml?branch=master&label=Arch%20CI&logo=github&style=flat-square)](https://github.com/excubatio/arch-setup-scripts/actions/workflows/test-runner.yaml)
 [![Platform: Arch Linux](https://img.shields.io/badge/platform-Arch%20Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org)
 
 Provisioning for a personal Arch Linux desktop: install scripts under
@@ -95,8 +95,8 @@ when pacman lists are not enough.
 
 Node.js, nvm, Docker, rustup, Solargraph gem, Semgrep, Vue CLI, Cursor Agent CLI,
 Ollama, language servers. `install/dev/projects.sh` clones every non-archived
-`garretpatten` repository (including `dotfiles`) into `~/Projects` by delegating to
-`git-scripts/clone-all.sh` from `garretpatten/system-scripts` (bootstrapped on demand);
+`excubatio` repository (including `dotfiles`) into `~/Projects` by delegating to
+`git-scripts/clone-all.sh` from `excubatio/system-scripts` (bootstrapped on demand);
 set `GITHUB_TOKEN` to include private repositories.
 
 ### Preflight & post-install
@@ -124,11 +124,13 @@ These are **not** provisioned by this repo (remove from old notes or other dotfi
 ## Configuration (`src/scripts/config/`)
 
 Symlinks and settings from the dotfiles clone at `~/Projects/dotfiles` (read-only; cloned
-on demand from `garretpatten/dotfiles`): `config/dotfiles.sh` symlinks each `config/<app>/`
+on demand from `excubatio/dotfiles`): `config/dotfiles.sh` symlinks each `config/<app>/`
 tree under `~/.config/` (including `zsh/` for OS-specific shell snippets), except the
 `opencode` and `ghostty` hybrids (real directories with per-entry links and a generated
 Ghostty entry). Home files (`.zshrc`, `.zshenv`, `.vimrc`, `.npmrc`,
-`.cargo/config.toml`) are symlinked into the clone; `.bashrc` and VS Code settings are
+`.cargo/config.toml`, `~/.gitconfig` — the shared Git config from the clone, with
+per-machine values in `~/.gitconfig.local`) are symlinked into the clone; `.bashrc`
+and VS Code settings are
 copied if missing; a stale `~/.tmux.conf` shim is backed up so tmux reads
 `~/.config/tmux/tmux.conf`. Covers Neovim, btop,
 fastfetch, Kitty/Alacritty/Ghostty, Git, GNOME gsettings (skipped in CI without a GNOME

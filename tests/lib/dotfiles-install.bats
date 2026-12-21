@@ -214,14 +214,16 @@ teardown() {
 @test "install_dotfiles_from_manifest links link entries" {
     run install_dotfiles_from_manifest "$FIXTURES_DIR/dotfiles.manifest"
     assert_success
-    assert_link_exists "$HOME/.gitconfig-link"
-    assert_file_contains "$HOME/.gitconfig-link" "name = Test"
+    # Mirrors the real manifest: ~/.gitconfig is a link into the clone.
+    assert_link_exists "$HOME/.gitconfig"
+    assert_file_contains "$HOME/.gitconfig" "name = Test"
 }
 
 @test "install_dotfiles_from_manifest copies file entries and skips comments" {
     run install_dotfiles_from_manifest "$FIXTURES_DIR/dotfiles.manifest"
     assert_success
-    assert_file_exists "$HOME/.gitconfig"
+    assert_file_exists "$HOME/.gitconfig-copy"
+    assert_file_contains "$HOME/.gitconfig-copy" "name = Test"
     assert_file_exists "$HOME/.zshrc"
     assert_file_contains "$HOME/.zshrc" "zshrc fixture"
 }

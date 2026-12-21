@@ -1,4 +1,7 @@
 # kind args...; see src/scripts/config/dotfiles.manifest for the formats
-file git/gitconfig ~/.gitconfig
+# link git/gitconfig ~/.gitconfig mirrors the real manifest's shared
+# gitconfig symlink; the file entry uses a distinct destination so both
+# manifest kinds stay covered by the manifest tests.
+link git/gitconfig ~/.gitconfig
+file git/gitconfig ~/.gitconfig-copy
 file shell/zshrc ~/.zshrc
-link git/gitconfig ~/.gitconfig-link

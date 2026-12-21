@@ -6,14 +6,14 @@ Participants are expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 Security vulnerabilities are **not** tracked in public issues until addressed; see **[SECURITY.md](./SECURITY.md)**.
 
-Use [GitHub Issues](https://github.com/garretpatten/arch-setup-scripts/issues) with the **Bug report** or **Feature request** form. Include Arch version (`pacman -Q archlinux`), desktop vs headless context, commands run, and relevant lines from **`setup_errors.log`** (redact private paths).
+Use [GitHub Issues](https://github.com/excubatio/arch-setup-scripts/issues) with the **Bug report** or **Feature request** form. Include Arch version (`pacman -Q archlinux`), desktop vs headless context, commands run, and relevant lines from **`setup_errors.log`** (redact private paths).
 
 ## Pull requests
 
 - Branch from **`master`**, focused scope per PR.
 - When scripts change, keep installs idempotent (skip work if keys, dirs, or targets already satisfy the goal).
 - **Headless-safe**: **`gsettings`** only behind **`gsettings_ok`**; GNOME Shell-only steps behind **`desktop_is_gnome`** (Hyprland/CI skip them); do not require a GNOME session in CI paths.
-- **Dotfiles**: substantive config belongs in the standalone **`garretpatten/dotfiles`** repository (cloned to **`~/Projects/dotfiles`**), not here, unless the provisioning script owns one-off machine behavior. Never vendor dotfiles files into this repository.
+- **Dotfiles**: substantive config belongs in the standalone **`excubatio/dotfiles`** repository (cloned to **`~/Projects/dotfiles`**), not here, unless the provisioning script owns one-off machine behavior. Never vendor dotfiles files into this repository.
 
 ### Checks (from repo root)
 
